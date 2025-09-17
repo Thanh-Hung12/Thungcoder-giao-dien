@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Người Dùng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="user-management">
+        <header class="user-management__header">
+            <h1 class="user-management__title">Quản Lý Người Dùng</h1>
+        </header>
+
+        <div class="user-management__controls">
+            <div id="searchInput" class="user-management__search">
+                <span class="user-management__search-icon">🔍</span>
+                <input type="text" class="user-management__search-input" placeholder="Tìm kiếm theo tên hoặc email...">
+            </div>
+            <button id="openDialogBtn" class="user-management__add-btn">Thêm Người Dùng Mới</button>
+        </div>
+
+        <div id="userEmpty" class="user-management__empty">
+            <p class="user-management__empty-text">Chưa có người dùng nào</p>
+            <span class="user-management__empty-subtext">Hãy thêm người dùng đầu tiên của bạn!</span>
+        </div>
+        <div id="searchEmpty" class="user-management__empty">
+            <p class="user-management__empty-text">Không tìm thấy kết quả</p>
+            <span class="user-management__empty-subtext">Thử tìm kiếm với từ khóa khác</span>
+        </div>
+        <div id="user-list"></div>
+    </div>
+
+
+    </div>
+    <!-- Dialog -->
+    <dialog class="user-dialog" id="userDialog">
+        <div class="user-dialog__container">
+            <!-- Header -->
+            <header class="user-dialog__header">
+                <h2 id="dialogTitle" class="user-dialog__title">Thêm Người Dùng Mới</h2>
+                <button class="user-dialog__close" id="closeDialogBtn">&times;</button>
+            </header>
+
+            <!-- Form -->
+            <form id="userForm" class="user-dialog__form">
+                <div class="user-dialog__field">
+                    <label for="fullname" class="user-dialog__label">Họ và Tên *</label>
+                    <input type="text" id="fullname" class="user-dialog__input" required>
+                    <p id="fullnameError"></p>
+                </div>
+
+                <div class="user-dialog__field">
+                    <label for="email" class="user-dialog__label">Email *</label>
+                    <input type="email" id="email" class="user-dialog__input" required>
+                </div>
+
+                <div class="user-dialog__field">
+                    <label for="phone" class="user-dialog__label">Số Điện Thoại *</label>
+                    <input type="tel" id="phone" class="user-dialog__input" required>
+                    <p id="phoneError"></p>
+                </div>
+
+                <!-- Footer -->
+                <div class="user-dialog__footer">
+                    <button id="submitDialogBtn" type="submit" class="user-dialog__button user-dialog__button--primary">
+                        Thêm Người Dùng
+                    </button>
+                    <button type="button" class="user-dialog__button user-dialog__button--secondary"
+                        id="cancelDialogBtn">
+                        Hủy
+                    </button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+    <!-- Dialog -->
+    <dialog class="dialog-user" id="dialog-user-edit">
+        <form method="dialog" class="dialog-user__form">
+            <header class="dialog-user__header">
+                <h2 class="dialog-user__title">Sửa Thông Tin Người Dùng</h2>
+                <button class="dialog-user__close" aria-label="Đóng">&times;</button>
+            </header>
+
+            <div class="dialog-user__body">
+                <label class="dialog-user__label">
+                    Họ và Tên *
+                    <input type="text" class="dialog-user__input" value="Nguyễn Thanh Hưng" required>
+                </label>
+
+                <label class="dialog-user__label">
+                    Email *
+                    <input type="email" class="dialog-user__input" value="thanhhungnguyen2707h@gmail.com" required>
+                </label>
+
+                <label class="dialog-user__label">
+                    Số Điện Thoại *
+                    <input type="tel" class="dialog-user__input" value="0922726326" required>
+                </label>
+            </div>
+
+            <footer class="dialog-user__footer">
+                <button class="btn btn--primary">Cập Nhật</button>
+                <button class="btn btn--secondary" value="cancel">Hủy</button>
+            </footer>
+        </form>
+    </dialog>
+    <dialog class="confirm-dialog" id="confirmDialog">
+        <div class="confirm-dialog__container">
+            <header class="confirm-dialog__header">
+                <h2 class="confirm-dialog__title">Xác Nhận Xóa</h2>
+                <button class="confirm-dialog__close" aria-label="Đóng">&times;</button>
+            </header>
+
+            <div class="confirm-dialog__body">
+                <p class="confirm-dialog__message">
+                    Bạn có chắc chắn muốn xóa người dùng này không?
+                </p>
+            </div>
+
+            <footer class="confirm-dialog__footer">
+                <button id="confirmDeleteBtn" class="confirm-dialog__button confirm-dialog__button--danger">Xóa</button>
+                <button id="cancelDeleteBtn"
+                    class="confirm-dialog__button confirm-dialog__button--secondary">Hủy</button>
+            </footer>
+        </div>
+    </dialog>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,619 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f1020;
+    color: #ccc;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* =======================================
+   QUẢN LÝ NGƯỜI DÙNG
+   ======================================= */
+.user-management {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #1e1e2e;
+    border-radius: 25px;
+    box-shadow: 9px 9px 18px #141421,
+        -9px -9px 18px #29293d;
+    overflow: hidden;
+    padding-bottom: 20px;
+}
+
+/* Tiêu đề */
+.user-management__header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.user-management__title {
+    padding: 30px;
+    text-align: center;
+    border-bottom: 1px solid #2f2f42;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
+
+/* Thanh công cụ */
+.user-management__controls {
+    background: #1e1e2e;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: inset 5px 5px 10px #141421,
+        inset -5px -5px 10px #29293d;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+}
+
+/* Ô tìm kiếm */
+.user-management__search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #1a1b2f;
+    border-radius: 10px;
+    padding: 10px 15px;
+    box-shadow: inset 6px 6px 12px #0e0e1a,
+        inset -6px -6px 12px #26263d;
+}
+
+.user-management__search-icon {
+    margin-right: 10px;
+    font-size: 1rem;
+    color: #7a7a9d;
+}
+
+.user-management__search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ddd;
+    font-size: 1rem;
+}
+
+/* Nút thêm người dùng */
+.user-management__add-btn {
+    background: #1e1e2e;
+    color: #a88cff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 6px 6px 12px #0e0e1a,
+        -6px -6px 12px #26263d;
+    transition: all 0.2s ease-in-out;
+}
+
+.user-management__add-btn:hover {
+    background: #3a3b5c;
+}
+
+/* Thông báo trống */
+.user-management__empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: #94a3b8;
+    display: none;
+
+}
+
+.user-management__empty-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #9faeff;
+    margin-bottom: 5px;
+
+}
+
+.user-management__empty-subtext {
+    font-size: 0.95rem;
+    color: #888;
+}
+
+/* =======================================
+   MODAL (Thêm người dùng mới)
+   ======================================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Ẩn mặc định */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+    /* Khi mở modal */
+}
+
+.modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal__content {
+    position: relative;
+    background: #1c1c2e;
+    border-radius: 15px;
+    padding: 25px;
+    width: 400px;
+    box-shadow: 12px 12px 24px #0e0e1a,
+        -12px -12px 24px #26263d;
+    z-index: 10;
+}
+
+/* Header */
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal__title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #a88cff;
+}
+
+.modal__close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #bbb;
+    cursor: pointer;
+}
+
+/* Form */
+.modal__form-group {
+    margin-bottom: 15px;
+}
+
+.modal__label {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: #bbb;
+}
+
+.modal__input {
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #1a1b2f;
+    color: #ddd;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: inset 5px 5px 10px #0e0e1a,
+        inset -5px -5px 10px #26263d;
+}
+
+/* Actions */
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal__btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 5px 5px 10px #0e0e1a,
+        -5px -5px 10px #26263d;
+}
+
+.modal__btn--primary {
+    background: #2d2e46;
+    color: #a88cff;
+}
+
+.modal__btn--primary:hover {
+    background: #3a3b5c;
+}
+
+.modal__btn--secondary {
+    background: #222233;
+    color: #bbb;
+}
+
+.modal__btn--secondary:hover {
+    background: #33334d;
+}
+
+/* Dialog */
+.user-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1e1e2e;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 10px 10px 20px #141421, -10px -10px 20px #29293d;
+    width: 90%;
+    max-width: 500px;
+    border: none;
+}
+
+.user-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.user-dialog__container {
+    padding: 1.5rem;
+    width: 100%;
+}
+
+/* Header */
+.user-dialog__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.user-dialog__title {
+    font-size: 24px;
+    color: #b39df3;
+}
+
+.user-dialog__close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.user-dialog__close:hover {
+    color: #fff;
+}
+
+/* Form */
+.user-dialog__field {
+    margin-bottom: 1rem;
+}
+
+.user-dialog__label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #cbd5e1;
+    display: block;
+}
+
+.user-dialog__input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    background: #1e1e2e;
+    color: #f0f0f0;
+    box-shadow: inset 4px 4px 8px #141421, inset -4px -4px 8px #29293d;
+    transition: all 0.2s ease-in-out;
+    border: none;
+}
+
+.user-dialog__input:focus {
+    outline: none;
+    border-color: #6c63ff;
+    box-shadow: 0 0 4px #6c63ff;
+}
+
+/* Footer */
+.user-dialog__footer {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.user-dialog__button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.user-dialog__button--primary {
+    height: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background: #1e1e2e;
+    color: #e0e0e0;
+    box-shadow: 6px 6px 12px #141421, -6px -6px 12px #29293d;
+    color: #a78bfa;
+}
+
+.user-dialog__button--primary:hover {
+    background: #5848d4;
+}
+
+.user-dialog__button--secondary {
+    background: #1e1e2e;
+    color: #ccc;
+    height: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background: #1e1e2e;
+    color: #e0e0e0;
+    box-shadow: 6px 6px 12px #141421, -6px -6px 12px #29293d;
+}
+
+.user-dialog__button--secondary:hover {
+    background: #444;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .user-dialog {
+        width: 95%;
+        border-radius: 10px;
+    }
+
+    .user-dialog__title {
+        font-size: 1rem;
+    }
+
+    .user-dialog__button {
+        flex: 1;
+        padding: 0.6rem;
+    }
+
+    .user-dialog__footer {
+        flex-direction: column;
+    }
+}
+
+.user-management__item {
+    background: #1e1e2e;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 8px 8px 16px #141421, -8px -8px 16px #29293d;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#user-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.btn {
+    height: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background: #1e1e2e;
+    color: #a78bfa;
+    box-shadow: 6px 6px 12px #141421, -6px -6px 12px #29293d;
+}
+
+.btn.btn-danger {
+    color: #f87171;
+}
+
+.btn.btn-edit {
+    color: #a78bfa;
+}
+
+.dialog-user__form {
+    display: flex;
+    flex-direction: column;
+}
+
+.dialog-user {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1e1e2e;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 10px 10px 20px #141421, -10px -10px 20px #29293d;
+    width: 90%;
+    max-width: 500px;
+    border: none;
+}
+
+.dialog-user__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #b499ff;
+    padding: 16px;
+    border-radius: 12px 12px 0 0;
+}
+
+.dialog-user__title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.dialog-user__close {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.dialog-user__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    color: #fff;
+}
+
+.dialog-user__label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.dialog-user__input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    background: #1e1e2e;
+    font-size: 1rem;
+    color: #e0e0e0;
+    box-shadow: inset 4px 4px 8px #141421, inset -4px -4px 8px #29293d;
+    transition: all 0.2s ease-in-out;
+}
+
+.dialog-user__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px;
+
+    border-radius: 0 0 12px 12px;
+}
+
+
+
+.btn.btn--secondary {
+    color: #ccc;
+}
+
+.confirm-dialog {
+    padding: 20px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1e1e2e;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 10px 10px 20px #141421, -10px -10px 20px #29293d;
+    width: 90%;
+    max-width: 500px;
+}
+
+/* Container */
+.confirm-dialog__container {
+    padding: 20px;
+}
+
+/* Header */
+.confirm-dialog__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.confirm-dialog__title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #c7a0ff;
+}
+
+.confirm-dialog__close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #aaa;
+    cursor: pointer;
+}
+
+/* Body */
+.confirm-dialog__body {
+    margin-bottom: 20px;
+}
+
+.confirm-dialog__message {
+    font-size: 1rem;
+    color: #e0e0e0;
+}
+
+/* Footer */
+.confirm-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Buttons */
+.confirm-dialog__button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.confirm-dialog__button--danger {
+    background: #e63946;
+    color: #fff;
+}
+
+.confirm-dialog__button--danger:hover {
+    background: #d62839;
+}
+
+.confirm-dialog__button--secondary {
+    background: #2a2a3c;
+    color: #fff;
+}
+
+.confirm-dialog__button--secondary:hover {
+    background: #3a3a4c;
+}
+
+
+
+
+
+.dialog-user {
+    /* display: block; */
+}
